@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>มีอะไรจะให้ดู 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hearts-bg" aria-hidden="true"></div>
+
+  <!-- 1. ใส่รหัส -->
+  <section class="screen active" id="lock" tabindex="-1">
+    <div class="card lock-card">
+      <div class="lock-icon" id="lockIcon" aria-hidden="true">🔒</div>
+      <h1>ใส่รหัสก่อนน้า</h1>
+      <form id="lockForm" autocomplete="off">
+        <input id="pass" type="password" inputmode="numeric" placeholder="รหัสลับ" aria-label="รหัส">
+        <button type="submit" class="btn primary">เข้าไปดู</button>
+      </form>
+      <p class="error" id="lockError" role="alert"></p>
+
+      <button type="button" class="link-btn" id="hintBtn" aria-expanded="false" aria-controls="hintBox">ดู Hint</button>
+      <div class="hint-box" id="hintBox" hidden>
+        <p class="hint-msg">หอมแก้มก่อน เดี๋ยวให้ดู 😚</p>
+        <form id="hintForm" autocomplete="off">
+          <input id="hintPass" type="password" placeholder="รหัสดู Hint" aria-label="รหัสดู Hint">
+          <button type="submit" class="btn primary small">ดู</button>
+        </form>
+        <p class="error" id="hintError" role="alert"></p>
+        <p class="hint-text" id="hintText" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2-3. Gallery timeline -->
+  <section class="screen scroll" id="gallery" tabindex="-1" aria-hidden="true">
+    <header class="gallery-head">
+      <h1>เรื่องราวของเรา</h1>
+      <p class="sub">ค่อยๆ เลื่อนลงไปดูนะ</p>
+      <span class="scroll-cue" aria-hidden="true">↓</span>
+    </header>
+
+    <div class="timeline-wrap">
+      <svg class="tl-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="tlGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffa3bf"/>
+            <stop offset="1" stop-color="#ff4d7e"/>
+          </linearGradient>
+        </defs>
+        <path class="tl-base"/>
+        <path class="tl-draw"/>
+      </svg>
+      <ol class="timeline" id="timeline"></ol>
+      <span class="tl-heart" aria-hidden="true">♥</span>
+    </div>
+
+    <div class="gallery-end reveal">
+      <div class="card">
+        <h2>ดูจบแล้ว</h2>
+        <p class="sub">ขอถามอะไรนิดนึงนะ</p>
+        <button class="btn primary" data-go="q1">ไปตอบคำถาม</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4.1 -->
+  <section class="screen" id="q1" tabindex="-1" aria-hidden="true">
+    <div class="card">
+      <p class="step">คำถามที่ 1 / 4</p>
+      <h2>ชอบมั้ย?</h2>
+      <div class="choices">
+        <button class="btn choice" data-go="q2">ชอบ</button>
+        <button class="btn choice" data-go="q2">ชอบมาก</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4.2 -->
+  <section class="screen" id="q2" tabindex="-1" aria-hidden="true">
+    <div class="card">
+      <p class="step">คำถามที่ 2 / 4</p>
+      <h2>ให้กี่ดาว?</h2>
+      <div class="stars" id="stars" role="radiogroup" aria-label="ให้คะแนน">
+        <button role="radio" aria-checked="false" aria-label="1 ดาว">★</button>
+        <button role="radio" aria-checked="false" aria-label="2 ดาว">★</button>
+        <button role="radio" aria-checked="false" aria-label="3 ดาว">★</button>
+        <button role="radio" aria-checked="false" aria-label="4 ดาว">★</button>
+        <button role="radio" aria-checked="false" aria-label="5 ดาว">★</button>
+      </div>
+      <p class="star-label" id="starLabel">แตะที่ดาวได้เลย</p>
+      <button class="btn primary" id="starNext" data-go="q3" disabled>ถัดไป</button>
+    </div>
+  </section>
+
+  <!-- 4.3 -->
+  <section class="screen" id="q3" tabindex="-1" aria-hidden="true">
+    <div class="card">
+      <p class="step">คำถามที่ 3 / 4</p>
+      <h2>มี tip มั้ย?</h2>
+      <div class="choices">
+        <button class="btn choice" data-go="q4">มี</button>
+        <button class="btn choice" data-go="q4" data-note="ไม่มี... แต่ต้องให้อยู่ดีนะ 😤">ไม่มี</button>
+      </div>
+      <p class="note" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 4.4 -->
+  <section class="screen" id="q4" tabindex="-1" aria-hidden="true">
+    <div class="card">
+      <p class="step">คำถามที่ 4 / 4</p>
+      <h2>ให้ tip เท่าไหร่?</h2>
+      <div class="choices">
+        <button class="btn choice" data-go="last1">1 เมตร</button>
+        <button class="btn choice" data-go="last1">2 เมตร</button>
+        <button class="btn choice" data-go="last1">4 เมตร</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="screen" id="last1" tabindex="-1" aria-hidden="true">
+    <div class="card">
+      <h2 class="big">คำถามสุดท้าย</h2>
+      <button class="btn primary" data-go="last2">ถัดไป</button>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="screen" id="last2" tabindex="-1" aria-hidden="true">
+    <div class="card">
+      <h2 class="big">สุดท้ายของสุดท้าย</h2>
+      <button class="btn primary" data-go="ask">ถัดไป</button>
+    </div>
+  </section>
+
+  <!-- 7. ขอเป็นแฟน -->
+  <section class="screen" id="ask" tabindex="-1" aria-hidden="true">
+    <div class="card ask-card">
+      <div class="photo-frame"><img id="mePhoto" alt="รูปเรา"></div>
+      <h2 class="big">เป็นแฟนกันมั้ย?</h2>
+      <div class="choices answer">
+        <button class="btn primary yes" id="yesBtn">ตกลง</button>
+        <button class="btn no" id="noBtn">ไม่ตกลง</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. เป็นแฟนกันแล้ว -->
+  <section class="screen" id="done" tabindex="-1" aria-hidden="true">
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+    <div class="done-text">
+      <h1>เป็นแฟนกันแล้วนะ 💖</h1>
+      <p id="doneDate"></p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
