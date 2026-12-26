@@ -14,7 +14,7 @@ const TIMELINE = [
   { img: "images/3.jpg", date: "มื้อ Fish & Chips",  text: "ยิ้มนี้อร่อยกว่าของในจานอีก" },
   { img: "images/4.jpg", date: "ไปดูปลากัน",         text: "ปลามีเป็นสิบ แต่มองอยู่คนเดียว" },
   { img: "images/5.jpg", date: "จานใหญ่มากกก",      text: "แต่ยิ้มใหญ่กว่า" },
-  { img: "images/6.jpg", date: "ซบกันแป๊บนึง",       text: "รูปนี้ดูกี่ทีก็ยิ้มตาม" },
+  { img: "images/6.jpg", date: "ซบกันแป๊บนึง",       text: "เดทไกลๆ ครั้งแรก" },
   { img: "images/7.jpg", date: "สวยเฉยเลย",         text: "ท่าเท้าคางนี้คือยอมแล้ว" },
   { img: "images/8.jpg", date: "ฟังพูดเรื่อง AI เยอะไปหน่อย", text: "อาจจะยม" },
 ];
